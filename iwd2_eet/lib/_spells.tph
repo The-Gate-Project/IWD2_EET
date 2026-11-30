@@ -846,7 +846,10 @@ COPY_EXISTING ~spwi214.spl~ ~override/iwwi214.spl~
 COPY_EXISTING ~sppr109.spl~ ~override/iwpr109.spl~
 	WRITE_BYTE 0x7e 1
 	WRITE_BYTE 0x9c 2
-	WRITE_BYTE 0xcc 2
+	// Some spell patches remove Sanctuary's second effect; only patch its target when present.
+	PATCH_IF (SOURCE_SIZE > 0xcc) BEGIN
+		WRITE_BYTE 0xcc 2
+	END
 
 COPY_EXISTING ~sppr312.spl~ ~override/iwpr312.spl~
 	WRITE_BYTE 0x7e 1
