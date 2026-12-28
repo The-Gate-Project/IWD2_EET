@@ -845,8 +845,7 @@ COPY_EXISTING ~spwi214.spl~ ~override/iwwi214.spl~
 
 COPY_EXISTING ~sppr109.spl~ ~override/iwpr109.spl~
 	WRITE_BYTE 0x7e 1
-	WRITE_BYTE 0x9c 2
-	WRITE_BYTE 0xcc 2
+	LPF ALTER_EFFECT INT_VAR match_opcode = "-1" target = 2 END
 
 COPY_EXISTING ~sppr312.spl~ ~override/iwpr312.spl~
 	WRITE_BYTE 0x7e 1
